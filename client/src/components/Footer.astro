@@ -1,0 +1,59 @@
+---
+const today = new Date();
+---
+
+<footer>
+	<div class="footer-content">
+		<p>&copy; {today.getFullYear()} Faeznz Creative. All rights reserved.</p>
+		<div class="social-links">
+			<a href="https://m.webtoo.ls/@astro" target="_blank">
+				<svg viewBox="0 0 16 16" aria-hidden="true" width="28" height="28" astro-icon="social/mastodon">
+					<path fill="currentColor" d="M11.19 12.195c2.016..."></path>
+				</svg>
+			</a>
+			<a href="https://twitter.com/astrodotbuild" target="_blank">
+				<svg viewBox="0 0 16 16" aria-hidden="true" width="28" height="28" astro-icon="social/twitter">
+					<path fill="currentColor" d="M5.026 15c6.038 0 9.341..."></path>
+				</svg>
+			</a>
+			<a href="https://github.com/withastro/astro" target="_blank">
+				<svg viewBox="0 0 16 16" aria-hidden="true" width="28" height="28" astro-icon="social/github">
+					<path fill="currentColor" d="M8 0C3.58 0 0 3.58..."></path>
+				</svg>
+			</a>
+		</div>
+	</div>
+</footer>
+
+<style>
+	footer {
+		padding: 2em 1em;
+		background: #0f0f0f;
+		color: #ccc;
+		text-align: center;
+		border-top: 1px solid rgba(255,255,255,0.1);
+	}
+	.footer-content p {
+		font-size: 0.9rem;
+		letter-spacing: 0.5px;
+		color: #aaa;
+		margin-bottom: 1em;
+	}
+	.social-links {
+		display: flex;
+		justify-content: center;
+		gap: 1.2em;
+	}
+	.social-links a {
+		color: #aaa;
+		transition: all 0.3s ease;
+	}
+	.social-links a:hover {
+		color: #6d5dfc; /* aksen ungu-biru khas Faeznz */
+		transform: translateY(-3px) scale(1.1);
+	}
+	svg {
+		width: 28px;
+		height: 28px;
+	}
+</style>

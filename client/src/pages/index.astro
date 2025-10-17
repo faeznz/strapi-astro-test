@@ -1,0 +1,187 @@
+---
+import { getCombinedPosts } from "../api/getArticles/getCombinedPosts";
+import BaseHead from "../components/BaseHead.astro";
+import Footer from "../components/Footer.astro";
+import FormattedDate from "../components/FormattedDate.astro";
+import Header from "../components/Header.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+
+// Ambil data artikel
+const combinedPosts = await getCombinedPosts();
+console.log(combinedPosts);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+    <style>
+      /* ---------- 1. Design Tokens ---------- */
+      :root {
+        /* Warna */
+        --bg: #fafafa;
+        --surface: #ffffff;
+        --text: #111827;
+        --text-light: #6b7280;
+        --accent: #6366f1; /* indigo-500 */
+        --accent-light: #a5b4fc; /* indigo-300 */
+        --shadow: 0 5px 20px -5px rgba(0, 0, 0, 0.08);
+        --shadow-hover: 0 10px 30px -8px rgba(0, 0, 0, 0.12);
+
+        /* Tipografi */
+        --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+
+        /* Ukuran */
+        --radius: 12px;
+        --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* ---------- 2. Base Reset ---------- */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* ---------- 3. Container ---------- */
+      main {
+        width: 100%;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 4rem 1rem;
+      }
+
+      /* ---------- 4. Grid Kartu ---------- */
+      ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        list-style: none;
+      }
+
+      /* ---------- 5. Kartu ---------- */
+      ul li {
+        background: var(--surface);
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition:
+          transform var(--transition),
+          box-shadow var(--transition);
+      }
+      ul li:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-hover);
+      }
+
+      /* ---------- 6. Gambar ---------- */
+      ul li img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        transition: transform var(--transition);
+      }
+      ul li:hover img {
+        transform: scale(1.03);
+      }
+
+      /* ---------- 7. Konten Teks ---------- */
+      ul li a {
+        display: block;
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .title {
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin: 1rem 1rem 0.25rem;
+        color: var(--text-light);
+      }
+      .date {
+        font-size: 0.875rem;
+        margin: 0 1rem 1.25rem;
+        color: var(--text-light);
+      }
+
+      /* ---------- 8. Kartu Utama (featured) ---------- */
+      ul li:first-child {
+        grid-column: 1 / -1;
+        text-align: center;
+      }
+      ul li:first-child .title {
+        font-size: 2rem;
+      }
+
+      /* ---------- 9. Dark mode support (opsional) ---------- */
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #f1f1f1;
+          --surface: #1f2937;
+          --text: #4d4d4d;
+          --text-light: #f2f2f2;
+          --accent: #818cf8;
+          --shadow: 0 5px 20px -5px rgba(0, 0, 0, 0.4);
+          --shadow-hover: 0 10px 30px -8px rgba(0, 0, 0, 0.5);
+        }
+      }
+
+      /* ---------- 10. Responsif kecil ---------- */
+      @media (max-width: 640px) {
+        main {
+          padding: 2rem 1rem;
+        }
+        ul {
+          gap: 1.25rem;
+        }
+        .title {
+          font-size: 1rem;
+        }
+        ul li:first-child .title {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <Header title={SITE_TITLE} />
+    <main>
+      <section>
+        <ul>
+          {
+            combinedPosts.map((post) => (
+              <li>
+                <a href={`/blog/${post.slug}/`}>
+                  <img
+                    width={720}
+                    height={360}
+                    src={post.data.heroImage}
+                    alt={post.data.title}
+                  />
+                  <h4 class="title">{post.data.title}</h4>
+                  <p class="date">
+                    <FormattedDate date={post.data.pubDate} />
+                  </p>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </main>
+    <Footer />
+  </body>
+</html>
